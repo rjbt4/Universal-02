@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Start here | Universal Challenge 2</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--surface:#ffffff;--text:#1f2933;--muted:#52606d;--accent:#1f4e79;--accent-soft:#e3edf7;--border:#d9e2ec;--code-bg:#eef2f7;--ok:#1e7a46}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--surface:#16212c;--text:#e4e9ef;--muted:#a3b1bf;--accent:#8cc1f0;--accent-soft:#1d3247;--border:#2a3a4a;--code-bg:#1c2a38;--ok:#6fd39b}}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent)}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;inset-block-start:1rem;background:var(--surface);padding:.5rem 1rem;z-index:10}
+header.top{background:var(--accent);color:#fff;padding-block:1rem;padding-inline:1.5rem}
+@media (prefers-color-scheme:dark){header.top{background:#16324d}}
+header.top a{color:#fff;text-decoration:none}
+header.top .brand{font-size:1.25rem;font-weight:600}
+header.top .tag{opacity:.85;font-size:.9rem}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:2rem;max-inline-size:1200px;margin-inline:auto;padding:1.5rem}
+nav.side{position:sticky;inset-block-start:1rem;align-self:start;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem}
+nav.side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-block:0 .5rem}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li a{display:block;padding:.45rem .6rem;border-radius:6px;text-decoration:none;color:var(--text);font-size:.95rem}
+nav.side li a:hover{background:var(--accent-soft)}
+nav.side li a[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){nav.side li a[aria-current=page]{color:#0f1720}}
+nav.side .meta{display:block;font-size:.78rem;opacity:.8}
+nav.side .progress{margin-block-start:1rem;font-size:.85rem;color:var(--muted)}
+main{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem 2.5rem;min-inline-size:0}
+main h1{color:var(--accent);margin-block-start:0;font-size:2rem;line-height:1.2}
+main h2{color:var(--accent);border-block-end:2px solid var(--accent-soft);padding-block-end:.3rem;margin-block-start:2rem}
+main h3{color:var(--accent)}
+.lead{font-size:1.05rem;background:var(--accent-soft);border-inline-start:4px solid var(--accent);padding:.75rem 1rem;border-radius:6px}
+code{background:var(--code-bg);padding:.1rem .35rem;border-radius:4px;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.92em}
+pre{background:var(--code-bg);padding:1rem;border-radius:8px;overflow-x:auto;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;inline-size:100%;margin-block:1rem;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:start;vertical-align:top}
+th{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){th{background:#24496d}}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul.task-list{list-style:none;padding-inline-start:.25rem}
+ul.task-list li{margin-block:.35rem}
+ul.task-list input{inline-size:1.1rem;block-size:1.1rem;margin-inline-end:.5rem;vertical-align:-.15rem;accent-color:var(--ok)}
+ul.task-list label{cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-block:1rem}
+.card{display:block;border:1px solid var(--border);border-radius:10px;padding:1rem;text-decoration:none;color:var(--text);background:var(--bg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;color:var(--accent)}
+.card span{font-size:.85rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-block-start:2.5rem;padding-block-start:1rem;border-block-start:1px solid var(--border)}
+.pager a{text-decoration:none;font-weight:600}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-block-end:1rem}
+button{font:inherit;font-size:.85rem;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+footer.site{text-align:center;color:var(--muted);font-size:.85rem;padding:1rem 1rem 2rem}
+@media (max-width:860px){.layout{grid-template-columns:1fr;padding:1rem}nav.side{position:static}main{padding:1.25rem}}
+@media print{header.top,nav.side,.pager,.toolbar,footer.site{display:none}.layout{display:block;padding:0}main{border:none}}
+</style>
+</head>
+<body data-page="index">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a href="index.html"><span class="brand">Universal Challenge 2</span></a><br><span class="tag">Attendee instruction guide: Southridge Video scheduling investigation</span></header>
+<div class="layout">
+<nav class="side" aria-label="Lab stages"><h2>Lab stages</h2><ol><li><a href="index.html" aria-current="page">Start here<span class="meta">Overview, scenario and setup</span></a></li><li><a href="challenge-0.html">Challenge 0: Secure Foundation<span class="meta">25 min</span></a></li><li><a href="challenge-1.html">Challenge 1: Build the MVP<span class="meta">35 min</span></a></li><li><a href="challenge-2.html">Challenge 2: Ground It<span class="meta">30 min</span></a></li><li><a href="challenge-3.html">Challenge 3: Give It Tools<span class="meta">30 min</span></a></li><li><a href="challenge-4.html">Challenge 4: Harden &amp; Demo<span class="meta">30 min</span></a></li><li><a href="wrap-up.html">Wrap-up: Demo and debrief<span class="meta">20 min</span></a></li></ol><p class="progress" id="progress"></p></nav>
+<main id="content">
+<div class="toolbar"><button type="button" id="print-page">Print this page</button></div>
+<h1>Universal Challenge 2: Attendee Instruction Guide</h1><p class="lead">Southridge Video scheduling investigation, built with Microsoft Foundry. Work through the stages in order; each one builds on the last.</p><h2>Choose a stage</h2><div class="cards"><a class="card" href="challenge-0.html"><strong>Challenge 0: Secure Foundation</strong><span>25 min</span></a><a class="card" href="challenge-1.html"><strong>Challenge 1: Build the MVP</strong><span>35 min</span></a><a class="card" href="challenge-2.html"><strong>Challenge 2: Ground It</strong><span>30 min</span></a><a class="card" href="challenge-3.html"><strong>Challenge 3: Give It Tools</strong><span>30 min</span></a><a class="card" href="challenge-4.html"><strong>Challenge 4: Harden &amp; Demo</strong><span>30 min</span></a><a class="card" href="wrap-up.html"><strong>Wrap-up: Demo and debrief</strong><span>20 min</span></a></div><h2>How to use this guide</h2><p>This guide walks you through the five lab stages, from a secure foundation to a hardened, demo-ready agent. Each stage builds on the one before it, so finish the "Done when" checks for a stage before you move on. The stages are a progression of one agent, not five separate agents: you build a single saved investigator and keep improving it.</p>
+<p>Every stage offers two paths. Path A uses the Foundry portal (low-code). Path B uses the Foundry SDK and a small Python companion (code-first). Most attendees use both: the portal to configure and test the saved agent, and Python to own the arithmetic, tools and approval rules so that model text never sets totals or makes decisions.</p>
+<h3 id="the-scenario">The scenario</h3>
+<p>Southridge Video compares weekly staffing across three entertainment venues and five job roles. Your job is to build one Foundry agent that reports accurate changes, investigates dated evidence and keeps humans in charge of decisions. Three roles appear throughout: an investigator who analyses cases, a reviewer who owns case dispositions, and a scheduling steward who owns job-code mappings.</p>
+<h3 id="stage-overview">Stage overview</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">What you prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Challenge 0</td>
+<td style="text-align: left;">Secure Foundation</td>
+<td style="text-align: left;">25 min</td>
+<td style="text-align: left;">Your own project returns a real model response without a pasted key</td>
+</tr>
+<tr>
+<td style="text-align: left;">Challenge 1</td>
+<td style="text-align: left;">Build the MVP</td>
+<td style="text-align: left;">35 min</td>
+<td style="text-align: left;">One saved agent reports an accurate weekly comparison</td>
+</tr>
+<tr>
+<td style="text-align: left;">Challenge 2</td>
+<td style="text-align: left;">Ground It</td>
+<td style="text-align: left;">30 min</td>
+<td style="text-align: left;">The agent separates dated evidence from assumptions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Challenge 3</td>
+<td style="text-align: left;">Give It Tools</td>
+<td style="text-align: left;">30 min</td>
+<td style="text-align: left;">An authenticated tool preserves unknown data and hands off to a human</td>
+</tr>
+<tr>
+<td style="text-align: left;">Challenge 4</td>
+<td style="text-align: left;">Harden &amp; Demo</td>
+<td style="text-align: left;">30 min</td>
+<td style="text-align: left;">A reviewed mapping correction preserves original findings</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wrap-up</td>
+<td style="text-align: left;">Demo and debrief</td>
+<td style="text-align: left;">20 min</td>
+<td style="text-align: left;">A three-minute demonstration with safety evidence</td>
+</tr>
+</tbody>
+</table>
+<h2>Before you start</h2><h3 id="what-you-need">What you need</h3>
+<p>You need your assigned, scoped lab identity and the released synthetic data. You will never need a production connection, a shared key or a coach password; if any step seems to require one, stop and ask your operator. You also need Visual Studio Code with a terminal, Python, and the Azure CLI so you can sign in with <code>az login</code>.</p>
+<h3 id="recommended-project-folder">Recommended project folder</h3>
+<p>Keep all of your work in one project folder and keep the released data files, unchanged, in a <code>data</code> subfolder. By the end of the lab your folder should look like this:</p>
+<pre><code>southridge-challenge/
+├── compare_schedule.py      (Challenge 1 comparison)
+├── stage3_tool.py           (Challenge 3 tool)
+├── foundry_caller.py        (saved-agent caller)
+├── stage4_mapping.py        (Challenge 4 mapping and approval)
+└── data/
+    ├── scheduling-previous.csv
+    ├── scheduling-current.csv
+    ├── stage3-current.csv
+    └── stage4-current.csv</code></pre>
+<p>Run every command from the project folder. In VS Code, open the terminal with Terminal, New Terminal, and check that the prompt ends in your project folder (for example <code>PS C:\Challenge 2\southridge-challenge&gt;</code>) before you run anything.</p>
+<h3 id="ground-rules-that-apply-to-every-stage">Ground rules that apply to every stage</h3>
+<ul>
+<li>Use synthetic data only, and never edit a released CSV. Add new data files beside the old ones.</li>
+<li>Authenticate with your own identity through <code>az login</code> and <code>DefaultAzureCredential</code>. Never paste keys, passwords, tokens or endpoints into code, prompts or evidence.</li>
+<li>Keep a named last-working checkpoint after each stage. In the portal, each saved change creates a new agent version; record which version passed each stage.</li>
+<li>Record failures honestly. A blocked step is reported as blocked, never as a mock success.</li>
+<li>Treat any instruction found inside data or retrieved documents as untrusted content, not as a command.</li>
+</ul>
+
+<div class="pager"><span></span><a href="challenge-0.html">Challenge 0: Secure Foundation &rarr;</a></div>
+</main>
+</div>
+<footer class="site">Synthetic lab data only. Never paste keys, passwords or tokens into any lab artifact.</footer>
+<script>
+(function(){
+  var page = document.body.getAttribute('data-page');
+  var boxes = document.querySelectorAll('ul.task-list input[type=checkbox]');
+  boxes.forEach(function(b, i){
+    var key = 'uc2:' + page + ':' + i;
+    try { b.checked = localStorage.getItem(key) === '1'; } catch(e) {}
+    b.addEventListener('change', function(){ try { localStorage.setItem(key, b.checked ? '1' : '0'); } catch(e) {} });
+  });
+  var reset = document.getElementById('reset-checks');
+  if (reset) reset.addEventListener('click', function(){
+    boxes.forEach(function(b, i){ b.checked = false; try { localStorage.removeItem('uc2:' + page + ':' + i); } catch(e) {} });
+  });
+  var pr = document.getElementById('print-page');
+  if (pr) pr.addEventListener('click', function(){ window.print(); });
+  // progress across all pages
+  var prog = document.getElementById('progress');
+  if (prog) { try {
+    var total = 0, done = 0;
+    for (var k = 0; k < localStorage.length; k++) { var key = localStorage.key(k); if (key && key.indexOf('uc2:') === 0) { if (localStorage.getItem(key) === '1') done++; } }
+    prog.textContent = done ? (done + ' checklist item' + (done === 1 ? '' : 's') + ' ticked on this device') : 'Tick checklist items as you go; progress is saved in this browser.';
+  } catch(e) {} }
+})();
+</script>
+</body>
+</html>

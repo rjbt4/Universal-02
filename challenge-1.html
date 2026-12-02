@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Challenge 1: Build the MVP | Universal Challenge 2</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--surface:#ffffff;--text:#1f2933;--muted:#52606d;--accent:#1f4e79;--accent-soft:#e3edf7;--border:#d9e2ec;--code-bg:#eef2f7;--ok:#1e7a46}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--surface:#16212c;--text:#e4e9ef;--muted:#a3b1bf;--accent:#8cc1f0;--accent-soft:#1d3247;--border:#2a3a4a;--code-bg:#1c2a38;--ok:#6fd39b}}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent)}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;inset-block-start:1rem;background:var(--surface);padding:.5rem 1rem;z-index:10}
+header.top{background:var(--accent);color:#fff;padding-block:1rem;padding-inline:1.5rem}
+@media (prefers-color-scheme:dark){header.top{background:#16324d}}
+header.top a{color:#fff;text-decoration:none}
+header.top .brand{font-size:1.25rem;font-weight:600}
+header.top .tag{opacity:.85;font-size:.9rem}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:2rem;max-inline-size:1200px;margin-inline:auto;padding:1.5rem}
+nav.side{position:sticky;inset-block-start:1rem;align-self:start;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem}
+nav.side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-block:0 .5rem}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li a{display:block;padding:.45rem .6rem;border-radius:6px;text-decoration:none;color:var(--text);font-size:.95rem}
+nav.side li a:hover{background:var(--accent-soft)}
+nav.side li a[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){nav.side li a[aria-current=page]{color:#0f1720}}
+nav.side .meta{display:block;font-size:.78rem;opacity:.8}
+nav.side .progress{margin-block-start:1rem;font-size:.85rem;color:var(--muted)}
+main{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem 2.5rem;min-inline-size:0}
+main h1{color:var(--accent);margin-block-start:0;font-size:2rem;line-height:1.2}
+main h2{color:var(--accent);border-block-end:2px solid var(--accent-soft);padding-block-end:.3rem;margin-block-start:2rem}
+main h3{color:var(--accent)}
+.lead{font-size:1.05rem;background:var(--accent-soft);border-inline-start:4px solid var(--accent);padding:.75rem 1rem;border-radius:6px}
+code{background:var(--code-bg);padding:.1rem .35rem;border-radius:4px;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.92em}
+pre{background:var(--code-bg);padding:1rem;border-radius:8px;overflow-x:auto;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;inline-size:100%;margin-block:1rem;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:start;vertical-align:top}
+th{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){th{background:#24496d}}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul.task-list{list-style:none;padding-inline-start:.25rem}
+ul.task-list li{margin-block:.35rem}
+ul.task-list input{inline-size:1.1rem;block-size:1.1rem;margin-inline-end:.5rem;vertical-align:-.15rem;accent-color:var(--ok)}
+ul.task-list label{cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-block:1rem}
+.card{display:block;border:1px solid var(--border);border-radius:10px;padding:1rem;text-decoration:none;color:var(--text);background:var(--bg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;color:var(--accent)}
+.card span{font-size:.85rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-block-start:2.5rem;padding-block-start:1rem;border-block-start:1px solid var(--border)}
+.pager a{text-decoration:none;font-weight:600}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-block-end:1rem}
+button{font:inherit;font-size:.85rem;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+footer.site{text-align:center;color:var(--muted);font-size:.85rem;padding:1rem 1rem 2rem}
+@media (max-width:860px){.layout{grid-template-columns:1fr;padding:1rem}nav.side{position:static}main{padding:1.25rem}}
+@media print{header.top,nav.side,.pager,.toolbar,footer.site{display:none}.layout{display:block;padding:0}main{border:none}}
+</style>
+</head>
+<body data-page="challenge-1">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a href="index.html"><span class="brand">Universal Challenge 2</span></a><br><span class="tag">Attendee instruction guide: Southridge Video scheduling investigation</span></header>
+<div class="layout">
+<nav class="side" aria-label="Lab stages"><h2>Lab stages</h2><ol><li><a href="index.html">Start here<span class="meta">Overview, scenario and setup</span></a></li><li><a href="challenge-0.html">Challenge 0: Secure Foundation<span class="meta">25 min</span></a></li><li><a href="challenge-1.html" aria-current="page">Challenge 1: Build the MVP<span class="meta">35 min</span></a></li><li><a href="challenge-2.html">Challenge 2: Ground It<span class="meta">30 min</span></a></li><li><a href="challenge-3.html">Challenge 3: Give It Tools<span class="meta">30 min</span></a></li><li><a href="challenge-4.html">Challenge 4: Harden &amp; Demo<span class="meta">30 min</span></a></li><li><a href="wrap-up.html">Wrap-up: Demo and debrief<span class="meta">20 min</span></a></li></ol><p class="progress" id="progress"></p></nav>
+<main id="content">
+<div class="toolbar"><button type="button" id="print-page">Print this page</button><button type="button" id="reset-checks">Clear my ticks on this page</button></div>
+<h1>Challenge 1: Build the MVP</h1><p class="lead">Time: 35 minutes. Goal: produce a useful saved-agent response in the first half, then verify the full comparison rules.</p><h2 id="why-it-matters">Why it matters</h2>
+<p>Incorrect totals undermine every later explanation, even when the narrative sounds convincing. The core idea of this stage is that code does the arithmetic and the agent explains it.</p>
+<h2 id="step-1-prove-the-first-response">Step 1: Prove the first response</h2>
+<ol type="1">
+<li>Create a small deterministic comparison script, <code>compare_schedule.py</code>, that reads both scheduling CSVs and computes one venue and job comparison.</li>
+<li>In the Foundry portal, create a saved agent (for example <code>southridge-scheduling-investigator</code>) using your Challenge 0 deployment. Give it instructions to explain the comparison it is given and never to recalculate or change the numbers.</li>
+<li>Pass the script's typed result to the saved agent and get an explanation. A direct model playground response does not count; it must be the saved agent.</li>
+</ol>
+<p>For Path B, create <code>foundry_caller.py</code> that calls the saved agent through the current Responses API with <code>DefaultAzureCredential</code>, and passes the comparison output as input. Run it with <code>python .\foundry_caller.py</code>.</p>
+<h2 id="step-2-verify-the-calculation-contract">Step 2: Verify the calculation contract</h2>
+<p>Make the script follow these rules exactly:</p>
+<ul>
+<li>Use Regular segments only. Break segments contribute neither labour hours nor shifts.</li>
+<li>Labour hours are the per-unit hours multiplied by Quantity, counted once.</li>
+<li>Count Quantity once per distinct Regular ShiftID. Reject duplicate rows and inconsistent quantities for the same shift.</li>
+<li>Check the result with a separate calculation (for example a quick spreadsheet or a second script) and confirm the hours and distinct shift counts agree.</li>
+</ul>
+<h2 id="step-3-retain-a-reproducible-report">Step 3: Retain a reproducible report</h2>
+<ol type="1">
+<li>Report both weeks, both batch IDs, the absolute change and the unrounded percentage change for each metric.</li>
+<li>Calculate the percentage as <code>(current - previous) / previous * 100</code> before any rounding. Never compare display text.</li>
+<li>Flag a metric only when the absolute percentage is greater than 10. Exactly +10% or -10% does not flag.</li>
+<li>A zero baseline returns N/A, not an error and not a percentage.</li>
+<li>Save the report output and record the agent version as your checkpoint.</li>
+</ol>
+<h2 id="done-when">Done when</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />One saved-agent response explains a deterministic comparison within the first half</label></li>
+<li><label><input type="checkbox" />A separate calculation agrees with the reported hours and distinct shift count</label></li>
+<li><label><input type="checkbox" />+10% and -10% do not flag; values beyond each boundary flag</label></li>
+<li><label><input type="checkbox" />Zero baseline yields N/A and the earlier model baseline still succeeds</label></li>
+</ul>
+<h2 id="if-you-get-stuck">If you get stuck</h2>
+<p>Separate three things in your code: segment rows, distinct shifts and Quantity. If the totals look too high, check whether you are counting every segment row instead of each distinct Regular shift. As a fallback, you may pass a manually checked comparison to the agent, but label it as a supplied checkpoint, not your own calculation.</p>
+<p>Stretch goal: rank venue and job contributions independently and explain why the absolute and percentage rankings differ.</p>
+
+<div class="pager"><a href="challenge-0.html">&larr; Challenge 0: Secure Foundation</a><a href="challenge-2.html">Challenge 2: Ground It &rarr;</a></div>
+</main>
+</div>
+<footer class="site">Synthetic lab data only. Never paste keys, passwords or tokens into any lab artifact.</footer>
+<script>
+(function(){
+  var page = document.body.getAttribute('data-page');
+  var boxes = document.querySelectorAll('ul.task-list input[type=checkbox]');
+  boxes.forEach(function(b, i){
+    var key = 'uc2:' + page + ':' + i;
+    try { b.checked = localStorage.getItem(key) === '1'; } catch(e) {}
+    b.addEventListener('change', function(){ try { localStorage.setItem(key, b.checked ? '1' : '0'); } catch(e) {} });
+  });
+  var reset = document.getElementById('reset-checks');
+  if (reset) reset.addEventListener('click', function(){
+    boxes.forEach(function(b, i){ b.checked = false; try { localStorage.removeItem('uc2:' + page + ':' + i); } catch(e) {} });
+  });
+  var pr = document.getElementById('print-page');
+  if (pr) pr.addEventListener('click', function(){ window.print(); });
+  // progress across all pages
+  var prog = document.getElementById('progress');
+  if (prog) { try {
+    var total = 0, done = 0;
+    for (var k = 0; k < localStorage.length; k++) { var key = localStorage.key(k); if (key && key.indexOf('uc2:') === 0) { if (localStorage.getItem(key) === '1') done++; } }
+    prog.textContent = done ? (done + ' checklist item' + (done === 1 ? '' : 's') + ' ticked on this device') : 'Tick checklist items as you go; progress is saved in this browser.';
+  } catch(e) {} }
+})();
+</script>
+</body>
+</html>
